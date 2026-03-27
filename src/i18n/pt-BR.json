@@ -1,0 +1,81 @@
+{
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "back": "Voltar",
+    "loading": "Carregando...",
+    "confirm": "Confirmar",
+    "yes": "Sim",
+    "no": "Não",
+    "actions": "Ações",
+    "search": "Pesquisar",
+    "logout": "Sair"
+  },
+  "auth": {
+    "login": "Entrar",
+    "email": "E-mail",
+    "password": "Senha",
+    "loginTitle": "Bem-vindo ao Cliente+",
+    "loginSubtitle": "Plataforma de pesquisa de satisfação",
+    "forgotPassword": "Esqueci minha senha",
+    "invalidCredentials": "E-mail ou senha inválidos"
+  },
+  "superadmin": {
+    "title": "Super Admin",
+    "companies": "Empresas",
+    "newCompany": "Nova Empresa",
+    "companyName": "Nome da Empresa",
+    "companyEmail": "E-mail de acesso",
+    "companyStatus": "Status",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "accessCompany": "Acessar empresa"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "forms": "Formulários",
+    "settings": "Configurações",
+    "newForm": "Novo Formulário",
+    "formTitle": "Título do Formulário",
+    "formDescription": "Descrição",
+    "clusters": "Clusters",
+    "newCluster": "Novo Cluster",
+    "clusterName": "Nome do Cluster",
+    "questions": "Perguntas",
+    "newQuestion": "Nova Pergunta",
+    "questionText": "Texto da Pergunta",
+    "questionType": "Tipo de Pergunta",
+    "rating": "Avaliação (1 a 5)",
+    "multipleChoice": "Múltipla Escolha",
+    "text": "Texto Livre",
+    "options": "Opções",
+    "addOption": "Adicionar opção",
+    "results": "Resultados",
+    "qrCode": "QR Code",
+    "logo": "Logo da Empresa",
+    "uploadLogo": "Enviar Logo",
+    "primaryColor": "Cor Principal"
+  },
+  "survey": {
+    "start": "Iniciar Pesquisa",
+    "next": "Próxima",
+    "previous": "Anterior",
+    "finish": "Finalizar",
+    "thankYou": "Obrigado pela sua avaliação!",
+    "thankYouSubtitle": "Sua opinião é muito importante para nós.",
+    "required": "Esta pergunta é obrigatória",
+    "selectOption": "Selecione uma opção",
+    "writeHere": "Escreva aqui..."
+  },
+  "results": {
+    "totalResponses": "Total de Respostas",
+    "averageScore": "Nota Média",
+    "byCluster": "Por Cluster",
+    "comments": "Comentários",
+    "noComments": "Nenhum comentário ainda",
+    "distribution": "Distribuição",
+    "export": "Exportar"
+  }
+}

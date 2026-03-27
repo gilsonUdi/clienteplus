@@ -1,0 +1,81 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "loading": "Loading...",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "actions": "Actions",
+    "search": "Search",
+    "logout": "Logout"
+  },
+  "auth": {
+    "login": "Sign In",
+    "email": "Email",
+    "password": "Password",
+    "loginTitle": "Welcome to Cliente+",
+    "loginSubtitle": "Customer satisfaction platform",
+    "forgotPassword": "Forgot password",
+    "invalidCredentials": "Invalid email or password"
+  },
+  "superadmin": {
+    "title": "Super Admin",
+    "companies": "Companies",
+    "newCompany": "New Company",
+    "companyName": "Company Name",
+    "companyEmail": "Access Email",
+    "companyStatus": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "accessCompany": "Access company"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "forms": "Forms",
+    "settings": "Settings",
+    "newForm": "New Form",
+    "formTitle": "Form Title",
+    "formDescription": "Description",
+    "clusters": "Clusters",
+    "newCluster": "New Cluster",
+    "clusterName": "Cluster Name",
+    "questions": "Questions",
+    "newQuestion": "New Question",
+    "questionText": "Question Text",
+    "questionType": "Question Type",
+    "rating": "Rating (1 to 5)",
+    "multipleChoice": "Multiple Choice",
+    "text": "Free Text",
+    "options": "Options",
+    "addOption": "Add option",
+    "results": "Results",
+    "qrCode": "QR Code",
+    "logo": "Company Logo",
+    "uploadLogo": "Upload Logo",
+    "primaryColor": "Primary Color"
+  },
+  "survey": {
+    "start": "Start Survey",
+    "next": "Next",
+    "previous": "Previous",
+    "finish": "Finish",
+    "thankYou": "Thank you for your feedback!",
+    "thankYouSubtitle": "Your opinion matters to us.",
+    "required": "This question is required",
+    "selectOption": "Select an option",
+    "writeHere": "Write here..."
+  },
+  "results": {
+    "totalResponses": "Total Responses",
+    "averageScore": "Average Score",
+    "byCluster": "By Cluster",
+    "comments": "Comments",
+    "noComments": "No comments yet",
+    "distribution": "Distribution",
+    "export": "Export"
+  }
+}
