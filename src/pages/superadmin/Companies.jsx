@@ -6,11 +6,27 @@ import {
   getDocs,
   addDoc,
   doc,
+  setDoc,
   updateDoc,
   serverTimestamp,
 } from 'firebase/firestore'
-import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { initializeApp } from 'firebase/app'
+import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth'
 import { db, auth } from '../../firebase/config'
+
+// Segunda instância do Firebase para criar usuários sem deslogar o SuperAdmin
+const secondaryApp = initializeApp(
+  {
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  },
+  'secondary'
+)
+const secondaryAuth = getAuth(secondaryApp)
 import SuperAdminLayout from '../../components/Layout/SuperAdminLayout'
 import {
   PlusIcon,
@@ -42,8 +58,9 @@ export default function Companies() {
     setSaving(true)
     setError('')
     try {
-      // Create Firebase Auth user for the company admin
-      const cred = await createUserWithEmailAndPassword(auth, form.email, form.password)
+      // Usa a instância secundária para não deslogar o SuperAdmin
+      const cred = await createUserWithEmailAndPassword(secondaryAuth, form.email, form.password)
+      await secondaryAuth.signOut()
       // Create tenant document
       const tenantRef = await addDoc(collection(db, 'tenants'), {
         name: form.name,
@@ -52,9 +69,8 @@ export default function Companies() {
         primaryColor: '#2563eb',
         createdAt: serverTimestamp(),
       })
-      // Create user profile linking to tenant
-      await addDoc(collection(db, 'users'), {
-        uid: cred.user.uid,
+      // Create user profile com UID como ID do documento
+      await setDoc(doc(db, 'users', cred.user.uid), {
         email: form.email,
         role: 'admin',
         tenantId: tenantRef.id,
@@ -126,13 +142,15 @@ export default function Companies() {
                     >
                       {c.status === 'active' ? 'Desativar' : 'Ativar'}
                     </button>
-                    <button
-                      onClick={() => navigate(`/superadmin/companies/${c.id}`)}
+                    <a
+                      href={`/login?hint=${encodeURIComponent(c.adminEmail || '')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 border border-blue-200 px-3 py-1 rounded-lg hover:border-blue-400 transition-colors"
                     >
                       <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                       {t('superadmin.accessCompany')}
-                    </button>
+                    </a>
                   </td>
                 </tr>
               ))}

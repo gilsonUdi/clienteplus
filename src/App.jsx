@@ -27,8 +27,10 @@ function RootRedirect() {
   const { user, profile, loading } = useAuth()
   if (loading) return <Spinner />
   if (!user) return <Navigate to="/login" replace />
-  if (profile?.role === 'superadmin') return <Navigate to="/superadmin" replace />
-  if (profile?.role === 'admin') return <Navigate to="/admin" replace />
+  // Aguarda o profile carregar do Firestore antes de redirecionar
+  if (!profile) return <Spinner />
+  if (profile.role === 'superadmin') return <Navigate to="/superadmin" replace />
+  if (profile.role === 'admin') return <Navigate to="/admin" replace />
   return <Navigate to="/login" replace />
 }
 
