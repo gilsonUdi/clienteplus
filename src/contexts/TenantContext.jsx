@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import { doc, getDoc } from 'firebase/firestore'
 import { db } from '../firebase/config'
 import { useAuth } from './AuthContext'
@@ -10,20 +10,18 @@ export function TenantProvider({ children }) {
   const [tenant, setTenant] = useState(null)
   const [loading, setLoading] = useState(false)
 
-  useEffect(() => {
-    if (!profile?.tenantId) {
-      setTenant(null)
-      return
-    }
+  const loadTenant = useCallback(async () => {
+    if (!profile?.tenantId) { setTenant(null); return }
     setLoading(true)
-    getDoc(doc(db, 'tenants', profile.tenantId)).then((snap) => {
-      if (snap.exists()) setTenant({ id: snap.id, ...snap.data() })
-      setLoading(false)
-    })
+    const snap = await getDoc(doc(db, 'tenants', profile.tenantId))
+    if (snap.exists()) setTenant({ id: snap.id, ...snap.data() })
+    setLoading(false)
   }, [profile?.tenantId])
 
+  useEffect(() => { loadTenant() }, [loadTenant])
+
   return (
-    <TenantContext.Provider value={{ tenant, loading }}>
+    <TenantContext.Provider value={{ tenant, loading, refreshTenant: loadTenant }}>
       {children}
     </TenantContext.Provider>
   )

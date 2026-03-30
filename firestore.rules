@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: verifica se o usuário está autenticado
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Helper: pega o perfil do usuário no Firestore
+    function userProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Helper: é superadmin?
+    function isSuperAdmin() {
+      return isAuth() && userProfile().role == 'superadmin';
+    }
+
+    // Helper: é admin de um tenant específico?
+    function isAdminOf(tenantId) {
+      return isAuth()
+        && userProfile().role == 'admin'
+        && userProfile().tenantId == tenantId;
+    }
+
+    // ─── Usuários ─────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      // Usuário lê/atualiza o próprio perfil
+      allow read, update: if isAuth() && request.auth.uid == userId;
+      // Superadmin pode criar usuários (empresas)
+      allow create, delete: if isSuperAdmin();
+      allow read: if isSuperAdmin();
+    }
+
+    // ─── Tenants (empresas) ───────────────────────────────────────────────────
+    match /tenants/{tenantId} {
+      allow read, write: if isSuperAdmin();
+      // Admin lê os dados do próprio tenant
+      allow read: if isAdminOf(tenantId);
+      // Admin pode atualizar o próprio tenant (logo, cor, etc.)
+      allow update: if isAdminOf(tenantId);
+
+      // ── Formulários ──────────────────────────────────────────────────────────
+      match /forms/{formId} {
+        allow read, write: if isSuperAdmin() || isAdminOf(tenantId);
+
+        // ── Clusters ──────────────────────────────────────────────────────────
+        match /clusters/{clusterId} {
+          allow read, write: if isSuperAdmin() || isAdminOf(tenantId);
+        }
+
+        // ── Perguntas ─────────────────────────────────────────────────────────
+        match /questions/{questionId} {
+          allow read, write: if isSuperAdmin() || isAdminOf(tenantId);
+        }
+
+        // ── Respostas (público pode criar, admin/superadmin pode ler) ─────────
+        match /responses/{responseId} {
+          allow read: if isSuperAdmin() || isAdminOf(tenantId);
+          allow create: if true; // Público pode responder
+
+          match /answers/{answerId} {
+            allow read: if isSuperAdmin() || isAdminOf(tenantId);
+            allow create: if true; // Público pode responder
+          }
+        }
+      }
+    }
+  }
+}
