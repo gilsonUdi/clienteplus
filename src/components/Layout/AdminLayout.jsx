@@ -40,7 +40,7 @@ export default function AdminLayout({ children }) {
         {/* Brand */}
         <div className="px-6 py-6 border-b border-white/10">
           {tenant?.logoUrl ? (
-            <img src={tenant.logoUrl} alt="Logo" className="h-9 object-contain" />
+            <img src={tenant.logoUrl} alt="Logo" className="h-14 w-full object-contain object-left" />
           ) : (
             <div>
               <p className="text-white font-bold text-lg leading-tight">{tenant?.name || 'Cliente+'}</p>
